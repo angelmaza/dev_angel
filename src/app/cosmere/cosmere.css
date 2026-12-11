@@ -429,6 +429,14 @@
   font-size: 0.75rem;
 }
 
+/* ---------- Pie de página ---------- */
+.cosmere-pie {
+  padding: 0 16px 28px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
 @media (max-width: 640px) {
   .cosmere {
     --ancho-etiqueta: 34px;

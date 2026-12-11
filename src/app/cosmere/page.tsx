@@ -198,6 +198,8 @@ export default async function PaginaCosmere({ searchParams }: PropsPagina) {
           publicacion={vistaPublicacion(idioma)}
         />
       </main>
+
+      <footer className="cosmere-pie">{textos.pie}</footer>
     </div>
   );
 }

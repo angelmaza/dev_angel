@@ -12,6 +12,32 @@
   --sombra: rgba(0, 0, 0, 0.35);
 }
 
+/* ---------- Fondo ---------- */
+.inicio {
+  /* Capas del fondo decorado */
+  --fondo-capas:
+    radial-gradient(circle at 8% 12%, rgba(155, 80, 53, 0.32), transparent 38%),
+    radial-gradient(circle at 92% 38%, rgba(111, 143, 114, 0.22), transparent 40%),
+    radial-gradient(circle at 30% 95%, rgba(138, 127, 86, 0.2), transparent 42%),
+    radial-gradient(rgba(239, 230, 215, 0.09) 1.2px, transparent 1.6px);
+  --fondo-tamanos: auto, auto, auto, 22px 22px;
+
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+/* Resplandores en la paleta de la página y una trama de puntos, fijos al desplazarse */
+.fondo-decorado {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--fondo-capas);
+  background-size: var(--fondo-tamanos);
+}
+
 .ruido {
   position: fixed;
   inset: 0;
@@ -31,12 +57,33 @@
   z-index: 1;
 }
 
+/* ---------- Barra de botones fija ---------- */
+.barra-acciones {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0.8rem 1rem;
+  /* Transparente con desenfoque: se ve el fondo, pero lo que pasa por debajo se difumina */
+  background: transparent;
+  backdrop-filter: blur(8px);
+}
+
+.barra-acciones .acciones-hero {
+  justify-content: center;
+}
+
+.barra-acciones .boton {
+  padding: 0.6rem 1rem;
+}
+
 .hero {
   min-height: 12vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem 1.5rem 2rem;
+  padding: 1.5rem 1.5rem 1rem;
 }
 
 .caja-hero {
@@ -64,7 +111,26 @@
 .subtitulo {
   max-width: 60ch;
   color: var(--texto-suave);
-  margin-bottom: 1.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.contacto-hero {
+  margin-bottom: 0.2rem;
+}
+
+.contacto-hero a,
+.mas-sobre-mi a,
+.enlaces-pie a {
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-underline-offset: 4px;
+}
+
+.contacto-hero a:hover,
+.mas-sobre-mi a:hover,
+.enlaces-pie a:hover {
+  color: #fff;
 }
 
 .acciones-hero {
@@ -96,6 +162,10 @@
   color: #111;
 }
 
+.boton-neutro {
+  background: var(--panel-2);
+}
+
 .contenedor {
   width: min(1100px, calc(100% - 2rem));
   margin: 0 auto;
@@ -104,6 +174,8 @@
 
 .seccion {
   margin-top: 2rem;
+  /* Que la barra fija no tape el título al saltar con #proyectos */
+  scroll-margin-top: 5rem;
   margin-bottom: 3.5rem;
 }
 
@@ -143,9 +215,125 @@
   transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 
-.tarjeta-proyecto:hover {
+.tarjeta-proyecto {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-proyecto:hover,
+.tarjeta-proyecto:focus-within {
   transform: translateY(-4px);
+  filter: brightness(1.05);
   background: linear-gradient(180deg, rgba(51, 41, 56, 1), rgba(43, 35, 48, 1));
+}
+
+/* El enlace del título se estira para que toda la tarjeta sea clicable */
+.enlace-tarjeta {
+  color: inherit;
+  text-decoration: none;
+}
+
+.enlace-tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.enlace-tarjeta:focus-visible {
+  outline: none;
+}
+
+.tarjeta-proyecto:has(.enlace-tarjeta:focus-visible) {
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+}
+
+.captura {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 32 / 9;
+  object-fit: cover;
+  object-position: top;
+  margin-bottom: 1rem;
+  border: 2px solid #000;
+}
+
+/* Destacados: rejilla de 2 con una franja de captura arriba */
+.rejilla-destacados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+
+.destacada h3 {
+  font-size: 1.4rem;
+}
+
+.subtitulo-seccion {
+  margin-bottom: 1rem;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.estados {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.estado {
+  color: var(--acento-2);
+  font-size: 0.8rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--acento-2);
+}
+
+.estado.en-proceso {
+  color: var(--detalle);
+  border-color: var(--detalle);
+}
+
+.pie-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.tecnologias li {
+  padding: 0.15rem 0.45rem;
+  background: var(--panel-2);
+  border: 1px solid var(--borde);
+  font-size: 0.78rem;
+}
+
+.enlace-codigo {
+  position: relative;
+  margin-left: auto;
+  z-index: 2;
+  flex-shrink: 0;
+  color: var(--texto);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-underline-offset: 4px;
+}
+
+.enlace-codigo:hover {
+  color: #fff;
 }
 
 .cabecera-tarjeta {
@@ -215,6 +403,10 @@
   pointer-events: none;
 }
 
+.mas-sobre-mi {
+  margin-top: 1.2rem;
+}
+
 .pie {
   padding: 1.5rem;
   text-align: center;
@@ -222,8 +414,16 @@
   border-top: 1px solid rgba(203, 189, 168, 0.12);
 }
 
+.enlaces-pie {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.6rem;
+}
+
 @media (max-width: 800px) {
-  .rejilla-proyectos {
+  .rejilla-proyectos,
+  .rejilla-destacados {
     grid-template-columns: 1fr;
   }
 
@@ -250,8 +450,17 @@
     font-size: 0.95rem;
   }
 
-  .boton {
-    width: 100%;
-    text-align: center;
+  .barra-acciones {
+    padding: 0.6rem;
+  }
+
+  .barra-acciones .acciones-hero {
+    gap: 0.5rem;
+  }
+
+  .barra-acciones .boton {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem;
+    box-shadow: 2px 2px 0 #000;
   }
 }

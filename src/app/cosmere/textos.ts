@@ -18,6 +18,7 @@ export const TEXTOS = {
     idioma: "Idioma",
     sistema: (nombre: string) => `Sistema ${nombre}`,
     paginas: (n: number) => `≈ ${n.toLocaleString("es-ES")} páginas`,
+    pie: "Imagen del gráfico sacada de @Cosmere16",
   },
   en: {
     tituloPagina: "Cosmere · Reading Guide",
@@ -29,6 +30,7 @@ export const TEXTOS = {
     idioma: "Language",
     sistema: (nombre: string) => `${nombre} System`,
     paginas: (n: number) => `≈ ${n.toLocaleString("en-US")} pages`,
+    pie: "Chart image taken from @Cosmere16",
   },
 } as const;
 

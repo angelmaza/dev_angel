@@ -44,12 +44,13 @@ export interface Libro {
 }
 
 export const SISTEMAS: Sistema[] = [
-  { id: "sel", nombre: "Sel", planeta: "Sel", color: "#f6c945" },
-  { id: "scadrial", nombre: "Scadrial", planeta: "Scadrial", color: "#f39223", continua: true },
+  { id: "sel", nombre: "Selita", nombreEn: "Selish", planeta: "Sel", color: "#f6c945" },
+  { id: "scadrial", nombre: "Scadriano", nombreEn: "Scadrian", planeta: "Scadrial", color: "#f39223", continua: true },
   { id: "nalthis", nombre: "Nalthis", planeta: "Nalthis", color: "#8cc63f" },
-  { id: "roshar", nombre: "Roshar", planeta: "Roshar", color: "#5d9de0", continua: true },
+  { id: "roshar", nombre: "Rosharano", nombreEn: "Rosharan", planeta: "Roshar", color: "#5d9de0", continua: true },
   { id: "drominad", nombre: "Drominad", planeta: "Primero del Sol", planetaEn: "First of the Sun", color: "#4a5cc4" },
-  { id: "treno", nombre: "Treno", planeta: "Treno", nombreEn: "Threnody", planetaEn: "Threnody", color: "#a39383" },
+  { id: "treno", nombre: "Trenodita", nombreEn: "Threnodite", planeta: "Treno", planetaEn: "Threnody", color: "#a39383" },
+  { id: "taldain", nombre: "Taldain", nombreEn: "Taldain", planeta: "Taldain", color: "#2bb5b0" },
   { id: "lumar", nombre: "Lumar", planeta: "Lumar", color: "#1fae55" },
   { id: "komashi", nombre: "Komashi", planeta: "Komashi", color: "#b048bd" },
   { id: "cantico", nombre: "Cántico", planeta: "Cántico", nombreEn: "Canticle", planetaEn: "Canticle", color: "#e0393f" },

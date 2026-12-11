@@ -1,18 +1,24 @@
 :root {
-  --fondo-principal: #0a0c10;
-  --fondo-secundario: #121620;
-  --fondo-tarjeta: #181d2a;
+  --fondo-principal: #161b26;
+  --fondo-secundario: #1f2634;
+  --fondo-tarjeta: #252d3d;
   --color-acento: #38bdf8;
-  --acento-claro: rgba(56, 189, 248, 0.1);
-  --color-borde: #222b3c;
+  --acento-claro: rgba(56, 189, 248, 0.14);
+  --color-borde: #344056;
   --texto-principal: #f8fafc;
-  --texto-secundario: #94a3b8;
-  --texto-apagado: #64748b;
+  --texto-secundario: #b6c2d1;
+  --texto-apagado: #8a98ac;
   --color-exito: #34d399;
 }
 
-body.cv-body {
+/* El fondo va en el contenedor de la página (no en <body>) */
+.cv-body {
   background-color: var(--fondo-principal);
+  /* Resplandor suave en los márgenes laterales, fijo al desplazarse */
+  background-image:
+    radial-gradient(ellipse 35% 60% at 0% 25%, rgba(56, 189, 248, 0.13), transparent 70%),
+    radial-gradient(ellipse 35% 60% at 100% 75%, rgba(129, 140, 248, 0.12), transparent 70%);
+  background-attachment: fixed;
   color: var(--texto-principal);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.6;

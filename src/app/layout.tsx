@@ -13,8 +13,10 @@ const fuenteGeistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Base para las URLs absolutas de la imagen al compartir (opengraph-image)
+  metadataBase: new URL("https://www.devangel.es"),
   title: "DevAngel Portfolio",
-  description: "Porfolio",
+  description: "Portfolio de Ángel Mazarías Salgado, desarrollador de software",
 };
 
 export default function LayoutRaiz({
