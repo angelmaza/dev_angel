@@ -51,7 +51,7 @@ body.cultura-body {
   letter-spacing: 2px;
 }
 
-/* Layout columns */
+/* Columnas */
 .cultura-layout {
   display: grid;
   grid-template-columns: 3.5fr 1fr;
@@ -64,7 +64,7 @@ body.cultura-body {
   }
 }
 
-/* Nav tabs */
+/* Pestañas */
 .cultura-nav {
   display: flex;
   gap: 0.5rem;
@@ -101,7 +101,7 @@ body.cultura-body {
   font-weight: bold;
 }
 
-/* Content List (Multiple cards per row) */
+/* Lista de tarjetas */
 .list-wrapper {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -163,7 +163,7 @@ body.cultura-body {
   gap: 0.5rem;
 }
 
-/* Badges for status */
+/* Estados */
 .status-badge {
   font-size: 0.7rem;
   padding: 0.25rem 0.5rem;
@@ -197,7 +197,7 @@ body.cultura-body {
   border: 1px solid var(--acento-rojo);
 }
 
-/* Recommendations Column */
+/* Recomendaciones */
 .recommendations-panel {
   background-color: var(--fondo-tarjeta);
   border: 1px solid var(--color-borde);
@@ -233,7 +233,7 @@ body.cultura-body {
   padding-right: 0.2rem;
 }
 
-/* Custom scrollbar */
+/* Scroll */
 .rec-list::-webkit-scrollbar {
   width: 4px;
 }
@@ -266,7 +266,7 @@ body.cultura-body {
   color: var(--acento-azul);
 }
 
-/* Form */
+/* Formulario */
 .rec-form {
   display: flex;
   flex-direction: column;
@@ -339,7 +339,7 @@ body.cultura-body {
 .form-msg.error { color: var(--acento-rojo); }
 .form-msg.success { color: var(--acento-verde); }
 
-/* Modal Details Drawer */
+/* Modal de detalle */
 .modal-overlay {
   position: fixed;
   inset: 0;

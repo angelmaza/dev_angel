@@ -11,10 +11,9 @@
   --color-exito: #34d399;
 }
 
-/* El fondo va en el contenedor de la página (no en <body>) */
+/* Va en el div, no en el body */
 .cv-body {
   background-color: var(--fondo-principal);
-  /* Resplandor suave en los márgenes laterales, fijo al desplazarse */
   background-image:
     radial-gradient(ellipse 35% 60% at 0% 25%, rgba(56, 189, 248, 0.13), transparent 70%),
     radial-gradient(ellipse 35% 60% at 100% 75%, rgba(129, 140, 248, 0.12), transparent 70%);
@@ -30,7 +29,7 @@
   padding: 4rem 0;
 }
 
-/* Back Button */
+/* Volver */
 .cv-back-link {
   display: inline-flex;
   align-items: center;
@@ -46,7 +45,7 @@
   color: var(--color-acento);
 }
 
-/* Header Section */
+/* Cabecera */
 .cv-header {
   border-bottom: 1px solid var(--color-borde);
   padding-bottom: 3rem;
@@ -88,7 +87,7 @@
   gap: 0.5rem;
 }
 
-/* Editorial Two-Column Grid */
+/* Dos columnas */
 .cv-grid {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -102,7 +101,7 @@
   }
 }
 
-/* Sidebar Elements */
+/* Lateral */
 .cv-sidebar {
   display: flex;
   flex-direction: column;
@@ -187,7 +186,7 @@
   color: var(--texto-principal);
 }
 
-/* Main Column Elements */
+/* Columna principal */
 .cv-main {
   display: flex;
   flex-direction: column;
@@ -278,7 +277,7 @@
   font-weight: bold;
 }
 
-/* Education Layout */
+/* Formación */
 .cv-education-grid {
   display: flex;
   flex-direction: column;

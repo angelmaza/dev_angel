@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 
-// Acceso sencillo al panel: usuario y contraseña fijos y una cookie.
-// No es seguridad real; basta para que la vista pública no se pueda editar.
+// Login muy básico: usuario y contraseña fijos y una cookie.
+// No es seguridad de verdad, solo para que nadie edite desde la vista pública.
 export const USUARIO_ADMIN = "admin";
 export const CLAVE_ADMIN = "jaque";
 

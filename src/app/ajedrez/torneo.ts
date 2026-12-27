@@ -1,5 +1,4 @@
-// Lógica pura del torneo: clasificación con desempates, emparejamientos suizos y cuadro.
-// No toca la base de datos; la usan tanto la vista pública como el panel.
+// Clasificación, emparejamientos y cuadro. Aquí no se toca la base de datos
 
 export type Resultado = "1-0" | "0-1" | "1/2-1/2";
 export type Fase = "cuartos" | "semis" | "final";
@@ -55,7 +54,6 @@ export const NOMBRE_FASE: Record<Fase, string> = {
   final: "Final",
 };
 
-// Puntos del descanso (bye)
 const PUNTOS_BYE = 1;
 
 export function mostrarPuntos(puntos: number): string {
@@ -72,23 +70,21 @@ export function mostrarResultado(resultado: Resultado | null): string {
   return "–";
 }
 
-// Puntos que obtiene cada color con un resultado
 function puntosDe(resultado: Resultado): [number, number] {
   if (resultado === "1-0") return [1, 0];
   if (resultado === "0-1") return [0, 1];
   return [0.5, 0.5];
 }
 
-// Historial de un jugador a partir de las partidas
 interface Historial {
   puntos: number;
   jugadas: number;
   victorias: number;
   byes: number;
   rivales: Set<number>;
-  // Resultados contra cada rival para el Sonneborn-Berger: [rival, puntos obtenidos]
+  // [rival, puntos] para el Sonneborn-Berger
   enfrentamientos: [number, number][];
-  // Blancas menos negras, y último color jugado
+  // Blancas menos negras y último color
   balanceColor: number;
   ultimoColor: "b" | "n" | null;
 }
@@ -116,7 +112,7 @@ function calcularHistoriales(jugadores: Jugador[], partidas: Partida[]): Map<num
     const negras = historiales.get(p.black_id);
     if (!negras) continue;
 
-    // El emparejamiento cuenta (rivales y colores) aunque no haya resultado todavía
+    // Cuenta aunque aún no haya resultado, el rival y el color ya están
     blancas.rivales.add(p.black_id);
     negras.rivales.add(p.white_id);
     blancas.balanceColor++;
@@ -138,7 +134,7 @@ function calcularHistoriales(jugadores: Jugador[], partidas: Partida[]): Map<num
   return historiales;
 }
 
-// Clasificación ordenada por: puntos, Buchholz, Sonneborn-Berger, victorias, nombre
+// Desempates: Buchholz, Sonneborn-Berger, victorias y nombre
 export function calcularClasificacion(jugadores: Jugador[], partidas: Partida[]): FilaClasificacion[] {
   const historiales = calcularHistoriales(jugadores, partidas);
   const puntosDeJugador = (id: number) => historiales.get(id)?.puntos ?? 0;
@@ -175,23 +171,19 @@ export interface Emparejamiento {
   negras: number | null;
 }
 
-// Emparejamientos de la siguiente ronda (sistema suizo simplificado):
-// - ronda 1: por orden de inscripción, mitad superior contra mitad inferior;
-// - después: por puntos, sin repetir rival si es posible (con vuelta atrás);
-// - si son impares, descansa el peor clasificado que aún no haya descansado;
-// - color: juega con blancas quien haya llevado menos veces blancas.
+// Suizo simplificado. En la ronda 1 la mitad de arriba contra la de abajo, luego por puntos
+// intentando no repetir rival. Si son impares descansa el peor que no haya descansado aún,
+// y blancas para quien las haya llevado menos veces.
 export function generarEmparejamientos(jugadores: Jugador[], partidas: Partida[]): Emparejamiento[] {
   const activos = jugadores.filter((j) => j.active);
   const historiales = calcularHistoriales(jugadores, partidas);
   const esPrimeraRonda = partidas.length === 0;
 
-  // Orden de emparejamiento
   const orden = esPrimeraRonda
     ? [...activos].sort((a, b) => a.id - b.id)
     : calcularClasificacion(activos, partidas).map((f) => f.jugador);
   const ids = orden.map((j) => j.id);
 
-  // Descanso
   let descansa: number | null = null;
   if (ids.length % 2 === 1) {
     const candidatos = [...ids].reverse();
@@ -211,7 +203,6 @@ export function generarEmparejamientos(jugadores: Jugador[], partidas: Partida[]
 
   const resultado: Emparejamiento[] = parejas.map(([a, b], i) => {
     if (esPrimeraRonda) {
-      // Alternar colores por tablero
       return i % 2 === 0 ? { blancas: a, negras: b } : { blancas: b, negras: a };
     }
     return asignarColores(a, b, historiales);
@@ -221,7 +212,7 @@ export function generarEmparejamientos(jugadores: Jugador[], partidas: Partida[]
   return resultado;
 }
 
-// Empareja la lista en orden con vuelta atrás: el primero libre con el siguiente compatible
+// Backtracking: el primero libre con el siguiente que pueda
 function emparejarSinRepetir(ids: number[], compatibles: (a: number, b: number) => boolean): [number, number][] | null {
   let intentos = 0;
   const LIMITE = 200000;
@@ -251,11 +242,11 @@ function asignarColores(a: number, b: number, historiales: Map<number, Historial
     if (ha.ultimoColor === "n" || hb.ultimoColor === "b") return { blancas: a, negras: b };
     return { blancas: b, negras: a };
   }
-  // Mismo historial de colores: blancas para el mejor clasificado
+  // Empate en colores: blancas para el que va mejor
   return { blancas: a, negras: b };
 }
 
-// Cruces iniciales de la eliminatoria con siembra clásica (1-8, 4-5, 3-6, 2-7 / 1-4, 2-3)
+// Siembra clásica: 1-8, 4-5, 3-6, 2-7 (con cuatro, 1-4 y 2-3)
 export function sembrarCuadro(clasificados: number): { stage: Fase; seeds: [number, number][] } {
   if (clasificados === 8) return { stage: "cuartos", seeds: [[1, 8], [4, 5], [3, 6], [2, 7]] };
   if (clasificados === 4) return { stage: "semis", seeds: [[1, 4], [2, 3]] };

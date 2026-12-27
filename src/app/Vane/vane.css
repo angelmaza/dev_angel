@@ -8,7 +8,7 @@
   --fuente-serif-titulo: "Abril Fatface", serif;
   --fuente-serif-cuerpo: "Prata", serif;
   --font-sans: "Montserrat", sans-serif;
-  --color-dorado: #c29b62; /* Chic subtle gold accent */
+  --color-dorado: #c29b62;
   --transicion: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
@@ -19,7 +19,7 @@ body.vane-body {
   color: var(--color-negro);
 }
 
-/* Header */
+/* Cabecera */
 .seccionhead {
   width: 100%;
   height: 400px;
@@ -48,7 +48,7 @@ body.vane-body {
   height: 1px;
 }
 
-/* Nav Head */
+/* Navegación */
 .navhead {
   width: 100%;
   display: flex;
@@ -134,7 +134,7 @@ body.vane-body {
   font-weight: bold;
 }
 
-/* Category Filter Tabs */
+/* Filtros */
 .filter-tabs {
   display: flex;
   justify-content: center;
@@ -169,7 +169,7 @@ body.vane-body {
 }
 
 
-/* Grid Alternate Layout */
+/* Rejilla */
 .grid {
   display: grid;
   gap: 24px;
@@ -286,7 +286,7 @@ body.vane-body {
   box-sizing: border-box;
 }
 
-/* Booking Modal */
+/* Modal de reserva */
 .vane-modal-overlay {
   position: fixed;
   inset: 0;
@@ -424,7 +424,7 @@ body.vane-body {
   color: var(--color-exito);
 }
 
-/* Footer */
+/* Pie */
 footer.vane-footer {
   padding: 80px 20px;
   text-align: center;

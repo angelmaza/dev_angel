@@ -1,4 +1,3 @@
-/* Guía de lectura del Cosmere: azul noche con estrellas y cabecera dorada */
 .cosmere {
   --cielo: #0f2331;
   --cielo-claro: #16303f;
@@ -27,7 +26,7 @@
   background-size: 420px 420px;
 }
 
-/* ---------- Cabecera ---------- */
+/* Cabecera */
 .cosmere-cabecera {
   padding: 28px 16px 22px;
   text-align: center;
@@ -45,7 +44,7 @@
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
 }
 
-/* ---------- Idioma (arriba a la derecha) ---------- */
+/* Idioma */
 .cosmere-idioma {
   position: absolute;
   top: 14px;
@@ -78,8 +77,7 @@
   color: var(--cielo);
 }
 
-/* ---------- Selector de orden (bajo el título) ---------- */
-/* Dos opciones del mismo ancho y una marca dorada que se desliza a la elegida */
+/* Selector de orden */
 .cosmere-selector {
   position: relative;
   display: grid;
@@ -137,8 +135,8 @@
   outline-offset: 2px;
 }
 
-/* ---------- Mapa ---------- */
-/* El mapa ocupa el 90 % del ancho y las columnas se reparten el espacio, sin barra de desplazamiento */
+/* Mapa */
+/* Al 90 % del ancho y sin scroll */
 .cosmere-contenido {
   width: 90%;
   margin: 0 auto;
@@ -149,7 +147,7 @@
   display: grid;
 }
 
-/* Solo en pantallas estrechas (móvil, tablet) el mapa se desplaza en horizontal */
+/* En móvil se puede hacer scroll lateral */
 @media (max-width: 1100px) {
   .cosmere-contenido {
     width: auto;
@@ -159,7 +157,7 @@
   .cosmere-desplazable {
     overflow-x: auto;
     padding-bottom: 8px;
-    /* El pellizco dentro del recuadro lo gestiona SelectorOrden (zoom del mapa, no de la página) */
+    /* El pellizco lo lleva SelectorOrden */
     touch-action: pan-x pan-y;
   }
 
@@ -168,7 +166,7 @@
   }
 }
 
-/* Fila de planetas y sistemas: se queda fija arriba al desplazarse */
+/* Cabecera de planetas, fija */
 .cosmere-cabecera-sistemas {
   grid-column: 1 / -1;
   grid-row: 1;
@@ -181,7 +179,7 @@
   border-bottom: 1px solid var(--separador);
 }
 
-/* Cabecera de cada columna, en horizontal: planeta en grande y sistema debajo */
+/* Planeta grande y sistema debajo */
 .cosmere-sistema {
   grid-row: 1;
   display: flex;
@@ -210,7 +208,7 @@
   opacity: 0.85;
 }
 
-/* Etiquetas de fase en vertical */
+/* Etiquetas de fase */
 .cosmere-fase {
   display: flex;
   align-items: center;
@@ -250,7 +248,7 @@
   min-height: 50px;
 }
 
-/* La celda con la ficha abierta va por encima de las demás (y de la cabecera fija) */
+/* La celda con la ficha abierta, por encima de todo */
 .cosmere-celda:has(.cosmere-libro:hover),
 .cosmere-celda:has(.cosmere-libro:focus) {
   z-index: 20;
@@ -260,7 +258,7 @@
   min-height: 14px;
 }
 
-/* Fases con una sola fila o sin libros: alto suficiente para su etiqueta */
+/* Que quepa la etiqueta en fases cortas */
 .cosmere-celda.fila-unica {
   min-height: 92px;
 }
@@ -297,7 +295,7 @@
   width: 2px;
 }
 
-/* Libro: punto + título */
+/* Libros */
 .cosmere-libro {
   position: relative;
   display: flex;
@@ -321,7 +319,6 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Solo el punto bajo el ratón se resalta */
 .cosmere-libro:hover .punto {
   transform: scale(1.4);
   box-shadow: 0 0 0 2px var(--cielo), 0 0 14px 4px var(--color);
@@ -366,7 +363,7 @@
   border-radius: 6px;
 }
 
-/* Ficha al pasar el ratón: páginas y resumen */
+/* Ficha del libro */
 .cosmere-ficha {
   position: absolute;
   top: calc(100% + 6px);
@@ -429,7 +426,7 @@
   font-size: 0.75rem;
 }
 
-/* ---------- Pie de página ---------- */
+/* Pie */
 .cosmere-pie {
   padding: 0 16px 28px;
   text-align: center;

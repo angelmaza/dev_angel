@@ -10,7 +10,6 @@ import { CuadroEliminatoria, Seccion, TablaClasificacion, crearNombrePorId, type
 import FormularioAcceso from "./FormularioAcceso";
 import BotonConfirmar from "./BotonConfirmar";
 
-// Pestañas del panel: se ve una sola sección cada vez
 const PESTANAS = [
   { id: "jugadores", nombre: "Jugadores" },
   { id: "rondas", nombre: "Rondas suizo" },
@@ -77,7 +76,7 @@ export default async function PanelAjedrez({ searchParams }: { searchParams: Pro
   );
 }
 
-// ---------- Jugadores ----------
+// Jugadores
 
 function VistaJugadores({ jugadores }: { jugadores: Jugador[] }) {
   const ordenados = [...jugadores].sort((a, b) => a.name.localeCompare(b.name));
@@ -123,7 +122,7 @@ function FilaJugador({ jugador }: { jugador: Jugador }) {
   );
 }
 
-// ---------- Rondas suizo ----------
+// Rondas suizo
 
 function VistaRondas({ jugadores, rondas, partidas, cuadro }: { jugadores: Jugador[]; rondas: Ronda[]; partidas: Partida[]; cuadro: Cruce[] }) {
   const ordenados = [...jugadores].sort((a, b) => a.name.localeCompare(b.name));
@@ -159,7 +158,7 @@ function VistaRondas({ jugadores, rondas, partidas, cuadro }: { jugadores: Jugad
 
       {[...rondas].reverse().map((r) => {
         const deRonda = partidas.filter((p) => p.round_id === r.id);
-        // La clave cambia con los datos guardados para que el formulario se rehaga tras guardar
+        // Key con los datos para que el formulario se resetee al guardar
         const clave = deRonda.map((p) => `${p.id}:${p.white_id}:${p.black_id}:${p.result}`).join("|");
         return <FormularioRonda key={clave} ronda={r} partidas={deRonda} jugadores={ordenados} />;
       })}
@@ -199,7 +198,7 @@ function FormularioRonda({ ronda, partidas, jugadores }: { ronda: Ronda; partida
   );
 }
 
-// ---------- Eliminatoria ----------
+// Eliminatoria
 
 function VistaEliminatoria({ jugadores, rondas, partidas, cuadro }: { jugadores: Jugador[]; rondas: Ronda[]; partidas: Partida[]; cuadro: Cruce[] }) {
   const nombre = crearNombrePorId(jugadores);

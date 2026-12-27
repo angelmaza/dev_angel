@@ -1,6 +1,5 @@
-// Ficha de cada libro que sale al pasar el ratón: páginas y un resumen muy breve, sin destripes.
-// La clave es el título en inglés (tituloEn de LIBROS).
-// paginas: aproximadas, primera edición en inglés. Sin paginas, la ficha dice que aún no ha salido.
+// Fichas del hover, por tituloEn. Las páginas son aproximadas (1ª edición en inglés);
+// si no hay páginas es que el libro aún no ha salido.
 
 export interface Ficha {
   paginas?: number;

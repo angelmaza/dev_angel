@@ -1,29 +1,26 @@
-// Genera un PDF A4 de cartas para imprimir, con la plantilla
-// "Copistería Soriano / Carta Estándar": 3x3 cartas, sangrado en espejo,
-// marcas de corte, tira de calibración y hoja trasera en espejo.
+// Plantilla "Carta Estándar" de Copistería Soriano: 3x3 por A4, con trasera en espejo
 import type { PDFDocument, PDFFont, PDFImage, PDFPage } from "pdf-lib";
 
 const CONFIG = {
-  anchoPagina: 210, altoPagina: 297, // A4 vertical (mm)
-  anchoCarta: 63.5, altoCarta: 88.9, // tamaño final de la carta
-  sangrado: 1, // sangrado en espejo por lado
-  separacion: 2, // separación entre celdas
+  anchoPagina: 210, altoPagina: 297, // mm
+  anchoCarta: 63.5, altoCarta: 88.9,
+  sangrado: 1, // por lado
+  separacion: 2,
   columnas: 3, filas: 3,
-  huecoMarcaCorte: (3 * 25.4) / 72, // las marcas de corte se paran 3 pt antes de la rejilla
+  huecoMarcaCorte: (3 * 25.4) / 72, // 3 pt
   grosorMarcaCorte: 1, // pt
-  dpiMaximo: 400, // no re-muestreamos por encima de esto
+  dpiMaximo: 400,
 };
 const MM = 72 / 25.4; // mm -> pt
 
 export const CARTAS_POR_HOJA = CONFIG.columnas * CONFIG.filas;
 
-// Una imagen puede venir de una URL (Scryfall) o de un fichero elegido por el usuario
 export type FuenteImagen = { tipo: "url"; url: string } | { tipo: "archivo"; archivo: File };
 
 export interface CartaPdf {
   nombre: string;
   frontal: FuenteImagen;
-  trasera: FuenteImagen | null; // null = usa la trasera general
+  trasera: FuenteImagen | null; // null = la general
   copias: number;
 }
 
@@ -50,10 +47,10 @@ function cargarImagen(blob: Blob): Promise<HTMLImageElement> {
   });
 }
 
-// Carta a tamaño final + sangrado en espejo, como JPEG
+// Devuelve un JPEG con el sangrado ya puesto
 async function jpegConSangrado(blob: Blob): Promise<Uint8Array> {
   const imagen = await cargarImagen(blob);
-  // Las imágenes apaisadas se giran 90º para que entren en la carta vertical
+  // Si viene apaisada la giramos
   const rotar = imagen.naturalWidth > imagen.naturalHeight;
   const anchoImg = rotar ? imagen.naturalHeight : imagen.naturalWidth;
   const altoImg = rotar ? imagen.naturalWidth : imagen.naturalHeight;
@@ -84,13 +81,12 @@ async function jpegConSangrado(blob: Blob): Promise<Uint8Array> {
   return new Uint8Array(await jpg.arrayBuffer());
 }
 
-// ---------- Maquetación ----------
 const anchoCelda = CONFIG.anchoCarta + 2 * CONFIG.sangrado, altoCelda = CONFIG.altoCarta + 2 * CONFIG.sangrado;
 const anchoRejilla = CONFIG.columnas * anchoCelda + (CONFIG.columnas - 1) * CONFIG.separacion;
 const altoRejilla = CONFIG.filas * altoCelda + (CONFIG.filas - 1) * CONFIG.separacion;
 const margenX = (CONFIG.anchoPagina - anchoRejilla) / 2, margenY = (CONFIG.altoPagina - altoRejilla) / 2;
 
-// Posición (mm, desde arriba-izquierda) de la celda; en la trasera las columnas van en espejo
+// En mm desde arriba a la izquierda. En la trasera las columnas van al revés
 function posCelda(hueco: number, esTrasera: boolean) {
   let columna = hueco % CONFIG.columnas;
   const fila = Math.floor(hueco / CONFIG.columnas);
@@ -106,7 +102,7 @@ function dibujarExtras(pdfLib: typeof import("pdf-lib"), pagina: PDFPage, fuente
     thickness: CONFIG.grosorMarcaCorte, color: rgb(0, 0, 0),
   });
 
-  // Marcas de corte en los márgenes, alineadas con el borde real de cada carta
+  // Marcas de corte, a la altura del borde de cada carta
   const hueco = CONFIG.huecoMarcaCorte;
   for (let columna = 0; columna < CONFIG.columnas; columna++) {
     const x0 = margenX + columna * (anchoCelda + CONFIG.separacion) + CONFIG.sangrado;
@@ -123,7 +119,7 @@ function dibujarExtras(pdfLib: typeof import("pdf-lib"), pagina: PDFPage, fuente
     }
   }
 
-  // Tira de calibración arriba (diana + escalas CMYK + diana)
+  // Tira de calibración de arriba
   const anchoTira = CONFIG.anchoCarta - 6, altoTira = 5.3;
   const tiraX = (CONFIG.anchoPagina - anchoTira) / 2, tiraY = (margenY - altoTira) / 2;
   const diana = (cx: number, cy: number, radio: number) => {
@@ -144,7 +140,6 @@ function dibujarExtras(pdfLib: typeof import("pdf-lib"), pagina: PDFPage, fuente
     x += anchoMuestra;
   }
 
-  // Número de página centrado abajo
   const texto = String(numPagina), tamano = 8;
   pagina.drawText(texto, {
     x: (CONFIG.anchoPagina * MM - fuentePdf.widthOfTextAtSize(texto, tamano)) / 2,
@@ -152,7 +147,6 @@ function dibujarExtras(pdfLib: typeof import("pdf-lib"), pagina: PDFPage, fuente
   });
 }
 
-// ---------- Crear PDF ----------
 export async function crearPdfCartas(
   cartas: CartaPdf[],
   traseraGeneral: FuenteImagen | null,
@@ -166,7 +160,7 @@ export async function crearPdfCartas(
 
   const usadas = cartas.filter((c) => c.copias > 0);
 
-  // Cada imagen distinta se procesa e incrusta una sola vez
+  // Para no incrustar dos veces la misma imagen
   const ids = new Map<File, number>();
   const pendientes = new Map<string, { fuente: FuenteImagen; nombre: string }>();
   const anotar = (fuente: FuenteImagen, nombre: string) => {
@@ -189,12 +183,11 @@ export async function crearPdfCartas(
       throw new Error(`${nombre}: ${(e as Error).message}`);
     }
     hechos++;
-    // Pausa corta entre descargas para no saturar a Scryfall
+    // Pequeña pausa para no saturar Scryfall
     if (fuente.tipo === "url") await new Promise((resolver) => setTimeout(resolver, 80));
   }
   const imagenDe = (fuente: FuenteImagen | null) => (fuente ? incrustadas.get(claveFuente(fuente, ids)) ?? null : null);
 
-  // Lista final con las copias expandidas
   const lista = usadas.flatMap((c) =>
     Array.from({ length: c.copias }, () => ({ frente: imagenDe(c.frontal)!, dorso: imagenDe(c.trasera ?? traseraGeneral) }))
   );
@@ -207,7 +200,7 @@ export async function crearPdfCartas(
       const pagina = pdf.addPage([CONFIG.anchoPagina * MM, CONFIG.altoPagina * MM]);
       grupo.forEach((c, hueco) => {
         const imagen = esTrasera ? c.dorso : c.frente;
-        if (!imagen) return; // carta sin trasera: hueco en blanco
+        if (!imagen) return; // Sin trasera se queda en blanco
         const pos = posCelda(hueco, esTrasera);
         pagina.drawImage(imagen, {
           x: pos.x * MM, y: (CONFIG.altoPagina - pos.y - altoCelda) * MM, width: anchoCelda * MM, height: altoCelda * MM,

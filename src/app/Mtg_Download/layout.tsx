@@ -1,6 +1,6 @@
 import { Ubuntu } from "next/font/google";
 
-// Fuente de esta sección: Ubuntu, la de la interfaz clásica de Linux Mint
+// Ubuntu, la fuente de Mint
 const fuenteUbuntu = Ubuntu({
   weight: ["400", "500", "700"],
   subsets: ["latin"],

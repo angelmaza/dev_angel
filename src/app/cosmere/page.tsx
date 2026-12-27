@@ -21,13 +21,12 @@ export async function generateMetadata({ searchParams }: PropsPagina): Promise<M
 
 const fuente = Nunito({ subsets: ["latin"], weight: ["400", "700", "800", "900"], style: ["normal", "italic"] });
 
-// Un grupo es una franja con etiqueta vertical a la izquierda (una fase, o un año de publicación)
+// Grupo = fase o año, con su etiqueta vertical
 interface Grupo {
   id: string;
   etiqueta: ReactNode;
 }
 
-// Una fila del mapa: un hueco (solo línea) o una fila con libros
 interface Fila {
   grupo: string;
   tipo: "hueco" | "libros";
@@ -41,7 +40,7 @@ const columnas = `var(--ancho-etiqueta) repeat(${SISTEMAS.length}, minmax(0, 1fr
 function Mapa({ grupos, filas, idioma }: { grupos: Grupo[]; filas: Fila[]; idioma: Idioma }) {
   const ultimaFila = filas.length - 1;
 
-  // Tramo de cada sistema: desde su primer libro hasta el último (o hasta el final si sigue abierto)
+  // Dónde empieza y acaba la línea de cada sistema
   const tramos = SISTEMAS.map((sistema) => {
     const conLibro = filas.map((f, i) => (f.libros.some((l) => l.sistema === sistema.id) ? i : -1)).filter((i) => i >= 0);
     const primero = conLibro.length ? conLibro[0] : -1;
@@ -51,7 +50,6 @@ function Mapa({ grupos, filas, idioma }: { grupos: Grupo[]; filas: Fila[]; idiom
 
   return (
     <div className="cosmere-mapa" style={{ gridTemplateColumns: columnas, ["--columnas" as string]: SISTEMAS.length }}>
-      {/* Cabecera fija al desplazarse: planeta (grande) y sistema debajo */}
       <div className="cosmere-cabecera-sistemas" style={{ gridTemplateColumns: columnas }}>
         {SISTEMAS.map((sistema, s) => (
           <div key={sistema.id} className="cosmere-sistema" style={{ gridColumn: s + 2, color: sistema.color }}>
@@ -63,7 +61,6 @@ function Mapa({ grupos, filas, idioma }: { grupos: Grupo[]; filas: Fila[]; idiom
         ))}
       </div>
 
-      {/* Etiquetas de grupo */}
       {grupos.map((grupo, g) => {
         const inicio = filas.findIndex((fila) => fila.grupo === grupo.id);
         const fin = filas.findLastIndex((fila) => fila.grupo === grupo.id);
@@ -78,7 +75,6 @@ function Mapa({ grupos, filas, idioma }: { grupos: Grupo[]; filas: Fila[]; idiom
         );
       })}
 
-      {/* Celdas: tramos de línea y libros */}
       {filas.map((fila, r) =>
         SISTEMAS.map((sistema, s) => {
           const { primero, ultimoLibro, fin } = tramos[s];
@@ -106,8 +102,7 @@ function Mapa({ grupos, filas, idioma }: { grupos: Grupo[]; filas: Fila[]; idiom
                   <FichaLibro
                     libro={libro}
                     idioma={idioma}
-                    // Abajo y hacia la derecha por defecto; en la mitad baja del mapa o en las
-                    // últimas columnas se abre hacia arriba o hacia la izquierda para no salirse
+                    // Se abre abajo a la derecha, salvo cerca del borde, que se da la vuelta
                     clase={`${r > filas.length / 2 ? "hacia-arriba" : ""} ${s >= SISTEMAS.length - 3 ? "hacia-izquierda" : ""}`}
                   />
                 </div>
@@ -120,7 +115,6 @@ function Mapa({ grupos, filas, idioma }: { grupos: Grupo[]; filas: Fila[]; idiom
   );
 }
 
-// Ficha que aparece al pasar el ratón (o al tocar el libro): páginas, resumen y nota
 function FichaLibro({ libro, idioma, clase }: { libro: Libro; idioma: Idioma; clase: string }) {
   const ficha = FICHAS[libro.tituloEn];
   if (!ficha) return null;
@@ -135,7 +129,7 @@ function FichaLibro({ libro, idioma, clase }: { libro: Libro; idioma: Idioma; cl
   );
 }
 
-// Orden de lectura: cada fase es un grupo, con un hueco arriba, sus filas de libros y un hueco abajo
+// Orden de lectura, por fases
 function vistaLectura(idioma: Idioma) {
   const grupos: Grupo[] = FASES.map((fase) => ({
     id: fase.id,
@@ -146,7 +140,7 @@ function vistaLectura(idioma: Idioma) {
   for (const fase of FASES) {
     const libros = LIBROS.filter((l) => l.fase === fase.id);
     const maxFila = Math.max(1, ...libros.map((l) => l.fila));
-    // Fases con una sola fila o sin libros: más altas para que quepa su etiqueta vertical
+    // Las fases cortas necesitan más alto para la etiqueta
     const clase = libros.length === 0 ? "fase-vacia" : maxFila === 1 ? "fila-unica" : undefined;
     filas.push({ grupo: fase.id, tipo: "hueco", libros: [], ultimaDeGrupo: false });
     for (let n = 1; n <= maxFila; n++) {
@@ -158,7 +152,7 @@ function vistaLectura(idioma: Idioma) {
   return <Mapa grupos={grupos} filas={filas} idioma={idioma} />;
 }
 
-// Orden de publicación: un libro por fila, agrupados por año
+// Orden de publicación, por años
 function vistaPublicacion(idioma: Idioma) {
   const publicados = LIBROS.filter((l) => l.publicado && !l.alternativa).sort((a, b) =>
     a.publicado!.localeCompare(b.publicado!)

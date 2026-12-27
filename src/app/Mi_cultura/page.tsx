@@ -22,10 +22,8 @@ export default function MiCultura() {
   const [recomendaciones, setRecomendaciones] = useState<Recomendacion[]>([]);
   const [cargandoContenido, setCargandoContenido] = useState<boolean>(true);
   
-  // Estado del modal
   const [elementoSeleccionado, setElementoSeleccionado] = useState<ElementoContenido | null>(null);
   
-  // Estado del formulario
   const [tipoFormulario, setTipoFormulario] = useState<string>("pelicula");
   const [tituloFormulario, setTituloFormulario] = useState<string>("");
   const [comentarioFormulario, setComentarioFormulario] = useState<string>("");
@@ -35,7 +33,6 @@ export default function MiCultura() {
   });
   const [enviando, setEnviando] = useState<boolean>(false);
 
-  // Cargar el contenido al cambiar de pestaña
   useEffect(() => {
     let activo = true;
     async function cargarContenido() {
@@ -52,7 +49,6 @@ export default function MiCultura() {
     };
   }, [pestanaActiva]);
 
-  // Cargar las recomendaciones al montar
   useEffect(() => {
     async function cargarRecomendaciones() {
       const datos = await obtenerListaRecomendaciones();
@@ -61,7 +57,6 @@ export default function MiCultura() {
     cargarRecomendaciones();
   }, []);
 
-  // Envío del formulario
   async function manejarEnvioRecomendacion(e: React.FormEvent) {
     e.preventDefault();
     if (!tituloFormulario.trim() || !comentarioFormulario.trim()) {
@@ -86,7 +81,6 @@ export default function MiCultura() {
       setTituloFormulario("");
       setComentarioFormulario("");
       
-      // Recargar la lista de recomendaciones
       const listaActualizada = await obtenerListaRecomendaciones();
       setRecomendaciones(listaActualizada);
     } else {
@@ -94,7 +88,6 @@ export default function MiCultura() {
     }
   }
 
-  // Clase CSS según el estado
   function obtenerClaseEstado(estado: string | null) {
     if (!estado) return "pendiente";
     const limpio = estado.toLowerCase().trim().replace(/\s+/g, "_");
@@ -121,7 +114,6 @@ export default function MiCultura() {
         <div className="cultura-layout">
           <main className="content-side">
             
-            {/* Pestañas */}
             <nav className="cultura-nav" aria-label="Menú de categorías">
               {PESTANAS.map((pestana) => (
                 <button
@@ -134,7 +126,6 @@ export default function MiCultura() {
               ))}
             </nav>
 
-            {/* Listado */}
             <div className="list-container">
               {cargandoContenido ? (
                 <div style={{ textAlign: "center", padding: "2rem", color: "var(--texto-apagado)" }}>

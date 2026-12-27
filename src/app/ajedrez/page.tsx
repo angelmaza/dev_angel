@@ -4,7 +4,6 @@ import { cargarTorneo } from "./datos";
 import { calcularClasificacion } from "./torneo";
 import { CuadroEliminatoria, ListaRondas, Seccion, TablaClasificacion, crearNombrePorId } from "./componentes";
 
-// Vista pública: solo lectura
 export default async function PaginaAjedrez() {
   await connection();
   const { jugadores, rondas, partidas, cuadro } = await cargarTorneo();

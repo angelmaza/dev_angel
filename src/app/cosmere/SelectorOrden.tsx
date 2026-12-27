@@ -8,8 +8,7 @@ interface Etiquetas {
   publicacion: string;
 }
 
-// Selector bajo el título para cambiar entre orden de lectura y de publicación.
-// Las dos vistas llegan ya renderizadas desde el servidor; aquí solo se elige cuál se ve.
+// Las dos vistas vienen ya hechas del servidor, esto solo elige cuál se enseña
 export default function SelectorOrden({
   etiquetas, lectura, publicacion,
 }: { etiquetas: Etiquetas; lectura: ReactNode; publicacion: ReactNode }) {
@@ -41,10 +40,8 @@ export default function SelectorOrden({
   );
 }
 
-// Pellizcar con dos dedos dentro del recuadro aleja o acerca el mapa (no la página).
-// Como mucho se aleja hasta que el mapa cabe entero de ancho; como mucho se acerca a su tamaño normal.
-// Solo actúa cuando el mapa no cabe (móvil); en escritorio no hace nada.
-// (Se llama "use…" porque React exige ese prefijo a los hooks.)
+// Zoom con dos dedos dentro del mapa sin hacer zoom a la página. Solo en móvil, cuando el mapa
+// no cabe: se aleja hasta verlo entero de ancho y se acerca hasta su tamaño normal.
 function usePellizco(
   contenedor: RefObject<HTMLDivElement | null>,
   lienzo: RefObject<HTMLDivElement | null>,
@@ -57,7 +54,7 @@ function usePellizco(
     let escala = 1;
     let inicio: { distancia: number; escala: number; medioX: number; medioY: number; scrollX: number; scrollY: number; cajaY: number } | null = null;
 
-    // Escala mínima: la que hace que el mapa quepa entero en el ancho del recuadro
+    // Lo justo para que quepa de ancho
     const escalaMinima = () => {
       const anchoNormal = caja.scrollWidth / escala;
       return Math.min(1, caja.clientWidth / anchoNormal);
@@ -86,7 +83,7 @@ function usePellizco(
       const factor = nueva / inicio.escala;
       escala = nueva;
       contenido.style.zoom = String(nueva);
-      // Mantener bajo los dedos el mismo punto del mapa
+      // Que el punto bajo los dedos no se mueva
       caja.scrollLeft = (inicio.scrollX + inicio.medioX) * factor - inicio.medioX;
       const yEnMapa = inicio.medioY - inicio.cajaY;
       window.scrollTo({ top: inicio.scrollY + yEnMapa * (factor - 1) });
@@ -96,7 +93,7 @@ function usePellizco(
       if (e.touches.length < 2) inicio = null;
     };
 
-    // Safari (iPhone) usa sus propios eventos de gesto para el zoom de la página: se cancelan dentro del recuadro
+    // Safari en iPhone hace zoom con gesture*, hay que cancelarlos aquí
     const cancelarGesto = (e: Event) => {
       if (escalaMinima() < 1) e.preventDefault();
     };

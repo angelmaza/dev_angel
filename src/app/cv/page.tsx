@@ -12,7 +12,6 @@ export default function PaginaCV() {
           <span>←</span> Volver al Portfolio
         </Link>*/}
 
-        {/* Cabecera */}
         <header className="cv-header">
           <h1 className="cv-name">ÁNGEL MAZARÍAS SALGADO</h1>
           <p className="cv-title">Desarrollador de Software</p>

@@ -1,7 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 import type { Cruce, Jugador, Partida, Ronda } from "./torneo";
 
-// Consultas del torneo en Neon. Las tablas se crean con tablas.sql.
+// Las tablas están en tablas.sql
 
 export function obtenerSql() {
   const url = process.env.DATABASE_URL;

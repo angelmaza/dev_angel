@@ -1,4 +1,4 @@
-/* Estilo inspirado en Linux Mint (ventana Cinnamon) con la paleta original de la página */
+/* Look de Linux Mint pero con los colores de siempre */
 .escritorio-mint {
   --escritorio: #141414;
   --ventana: #2c2c2c;
@@ -29,7 +29,7 @@
   font-size: 14px;
 }
 
-/* ---------- Ventana ---------- */
+/* Ventana */
 .pagina-descarga {
   width: min(1400px, 100%);
   margin: 0 auto;
@@ -68,7 +68,7 @@
   color: var(--acento);
 }
 
-/* Botones enlazados (como los de GTK) */
+/* Botones pegados, estilo GTK */
 .barra-idioma {
   display: inline-flex;
 }
@@ -104,7 +104,7 @@
   color: var(--acento-texto);
 }
 
-/* ---------- Editor ---------- */
+/* Editor */
 .zona-editor {
   display: grid;
   grid-template-columns: 1fr minmax(360px, 760px) 1fr;
@@ -162,7 +162,7 @@
   box-shadow: inset 0 0 0 1px var(--acento);
 }
 
-/* ---------- Botones ---------- */
+/* Botones */
 .boton-principal,
 .boton-descarga,
 .pdf-boton-mini {
@@ -193,7 +193,7 @@
   background: var(--boton-pulsado);
 }
 
-/* Acción sugerida: verde Mint */
+/* Botón principal en verde Mint */
 .boton-principal {
   align-self: flex-end;
   margin-top: 10px;
@@ -215,7 +215,7 @@
   cursor: not-allowed;
 }
 
-/* "Descargar todas": el naranja rojizo de siempre */
+/* Descargar todas, con el naranja de antes */
 .boton-descarga:not(.boton-pdf) {
   background: var(--acento-2);
   border-color: #b33a14;
@@ -248,7 +248,7 @@
   border-top: 1px solid var(--borde-claro);
 }
 
-/* ---------- Progreso y mensajes ---------- */
+/* Progreso y mensajes */
 progress {
   accent-color: var(--acento);
 }
@@ -296,7 +296,7 @@ progress {
   color: var(--texto-suave);
 }
 
-/* ---------- Vista previa ---------- */
+/* Vista previa */
 #resultado {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -335,7 +335,7 @@ progress {
   border-radius: 4.5% / 3.2%;
 }
 
-/* ---------- Panel PDF ---------- */
+/* Panel PDF */
 .panel-pdf {
   margin-bottom: 16px;
   background: var(--marco);
@@ -499,7 +499,7 @@ progress {
   border-color: var(--acento);
 }
 
-/* Pie tipo barra de acciones */
+/* Pie del panel */
 .pdf-pie {
   display: flex;
   flex-wrap: wrap;
@@ -531,7 +531,7 @@ progress {
   text-align: right;
 }
 
-/* ---------- Pantallas pequeñas ---------- */
+/* Móvil */
 @media (max-width: 1024px) {
   .zona-editor {
     grid-template-columns: 1fr;

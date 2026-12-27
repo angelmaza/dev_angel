@@ -46,7 +46,6 @@ export default function PaginaVane() {
   const [bolsaAbierta, setBolsaAbierta] = useState(false);
   const [productoSeleccionado, setProductoSeleccionado] = useState<Producto | null>(null);
   
-  // Estado del formulario
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [talla, setTalla] = useState("M");
@@ -79,14 +78,13 @@ export default function PaginaVane() {
     if (nombre.trim() && correo.trim()) {
       setEnviado(true);
       setTimeout(() => {
-        // Reiniciar el estado
         setNombre("");
         setCorreo("");
         setMensaje("");
         setEnviado(false);
         setModalAbierto(false);
         
-        // Si había un producto elegido, se añade a la bolsa como reservado
+        // Si venía de un producto, lo metemos en la bolsa
         if (productoSeleccionado && !bolsa.some(elemento => elemento.id === productoSeleccionado.id)) {
           setBolsa(anterior => [...anterior, productoSeleccionado]);
         }
@@ -97,7 +95,6 @@ export default function PaginaVane() {
   return (
     <div className="vane-body min-h-screen">
       
-      {/* Cabecera de navegación */}
       <nav className="navhead">
         <a href="#" className="nav-brand">VANE</a>
         
@@ -119,12 +116,10 @@ export default function PaginaVane() {
       {/* Separator
       <div className="separadorblack" style={{ marginTop: "60px" }}></div> */}
 
-      {/* Portada */}
       <header className="seccionhead">
         <h1>LA VANE</h1>
       </header>
 
-      {/* Filtros del catálogo */}
       <div className="filter-tabs">
         <button 
           onClick={() => setFiltro("all")} 
@@ -146,10 +141,8 @@ export default function PaginaVane() {
         </button>
       </div>
 
-      {/* Rejilla alterna */}
       <section className="grid">
         
-        {/* Caja 1: Mochila (visible con "todo" o "accesorios") */}
         {(filtro === "all" || filtro === "accessories") ? (
           <div className="bg-blanco gridimg">
             <div className="gridimg-inner">
@@ -168,17 +161,14 @@ export default function PaginaVane() {
           <div className="bg-negro gridtxt">Exclusividad en cada detalle.</div>
         )}
 
-        {/* Caja 2: texto 1 (fondo negro) */}
         <div className="bg-negro gridtxt">
           Diseñamos para quienes entienden el estilo.
         </div>
 
-        {/* Caja 3: texto 2 (fondo negro) */}
         <div className="bg-negro gridtxt">
           Cada pieza está pensada para durar más allá de una temporada. No seguimos tendencias: construimos identidad.
         </div>
 
-        {/* Caja 4: Abrigo (visible con "todo" o "ropa") */}
         {(filtro === "all" || filtro === "clothing") ? (
           <div className="bg-blanco gridimg">
             <div className="gridimg-inner">
@@ -197,7 +187,6 @@ export default function PaginaVane() {
           <div className="bg-negro gridtxt">Sostenibilidad y calidad.</div>
         )}
 
-        {/* Caja 5: Cartera (visible con "todo" o "accesorios") */}
         {(filtro === "all" || filtro === "accessories") ? (
           <div className="bg-blanco gridimg">
             <div className="gridimg-inner">
@@ -216,7 +205,6 @@ export default function PaginaVane() {
           <div className="bg-negro gridtxt">Lorem ipsum dolor, sit amet consectetur adipisicing elit. In nobis atque id praesentium.</div>
         )}
 
-        {/* Caja 6: texto 3 (fondo negro) */}
         <div className="bg-negro gridtxt">
           Lorem ipsum dolor, sit amet consectetur adipisicing elit. In nobis atque id praesentium.
         </div>
@@ -229,7 +217,6 @@ export default function PaginaVane() {
         </div>
       </footer>
 
-      {/* Formulario de reserva */}
       {modalAbierto && (
         <div className="vane-modal-overlay" onClick={() => setModalAbierto(false)}>
           <div className="vane-modal" onClick={(e) => e.stopPropagation()}>
@@ -322,7 +309,6 @@ export default function PaginaVane() {
         </div>
       )}
 
-      {/* Carrito */}
       {bolsaAbierta && (
         <div className="vane-modal-overlay" onClick={() => setBolsaAbierta(false)}>
           <div className="vane-modal" onClick={(e) => e.stopPropagation()}>

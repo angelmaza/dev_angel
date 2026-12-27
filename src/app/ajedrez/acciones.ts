@@ -14,16 +14,13 @@ import {
 
 const RUTA_PANEL = "/ajedrez/admin";
 
-// ---------- Utilidades ----------
 
 async function exigirSesion() {
   if (!(await haySesion())) redirect(RUTA_PANEL);
 }
 
-// Pestañas del panel
 type VistaPanel = "jugadores" | "rondas" | "eliminatoria" | "clasificacion";
 
-// Vuelve a la pestaña del panel mostrando un aviso
 function avisar(vista: VistaPanel, mensaje: string): never {
   redirect(`${RUTA_PANEL}?vista=${vista}&aviso=${encodeURIComponent(mensaje)}`);
 }
@@ -43,7 +40,7 @@ function leerEntero(datos: FormData, campo: string): number | null {
   return Number.isInteger(numero) ? numero : null;
 }
 
-// ---------- Acceso ----------
+// Acceso
 
 export async function iniciarSesion(_estado: { error: string }, datos: FormData): Promise<{ error: string }> {
   const usuario = leerTexto(datos, "usuario");
@@ -68,7 +65,7 @@ export async function cerrarSesion() {
   redirect("/ajedrez");
 }
 
-// ---------- Jugadores ----------
+// Jugadores
 
 export async function crearJugador(datos: FormData) {
   await exigirSesion();
@@ -106,7 +103,7 @@ export async function borrarJugador(datos: FormData) {
   actualizarVistas();
 }
 
-// ---------- Rondas del suizo ----------
+// Rondas del suizo
 
 export async function generarRonda() {
   await exigirSesion();
@@ -143,7 +140,7 @@ export async function borrarUltimaRonda() {
 
 const RESULTADOS_VALIDOS: Resultado[] = ["1-0", "0-1", "1/2-1/2"];
 
-// Guarda de golpe todas las partidas de una ronda
+// Guarda la ronda entera de una vez
 export async function guardarRonda(datos: FormData) {
   await exigirSesion();
   const ids = datos.getAll("partida").map(Number).filter(Number.isInteger);
@@ -155,7 +152,7 @@ export async function guardarRonda(datos: FormData) {
       id,
       blancas: leerEntero(datos, `blancas_${id}`),
       negras,
-      // En un descanso no hay resultado
+      // Los descansos no llevan resultado
       resultado: negras !== null && RESULTADOS_VALIDOS.includes(textoResultado as Resultado) ? textoResultado : null,
     };
   });
@@ -179,7 +176,7 @@ export async function guardarRonda(datos: FormData) {
   actualizarVistas();
 }
 
-// ---------- Eliminatoria ----------
+// Eliminatoria
 
 export async function crearCuadro(datos: FormData) {
   await exigirSesion();
@@ -197,7 +194,7 @@ export async function crearCuadro(datos: FormData) {
   const { stage, seeds } = sembrarCuadro(clasificados);
   const jugadorEnPuesto = (puesto: number) => clasificacion[puesto - 1].jugador.id;
 
-  // Cruces de la primera fase con jugadores, y las fases siguientes vacías
+  // Primera fase con jugadores, el resto vacías
   const consulta = obtenerSql();
   const inserciones = seeds.map(([a, b], slot) => consulta`
     INSERT INTO chess_bracket (stage, slot, player_a_id, player_b_id, seed_a, seed_b)
@@ -237,8 +234,7 @@ export async function guardarCruce(datos: FormData) {
   actualizarVistas();
 }
 
-// Coloca al ganador en el cruce de la fase siguiente. Si cambia quién estaba,
-// el resultado y el marcador de ese cruce dejan de valer y se limpian hacia delante.
+// Mete al ganador en la fase siguiente. Si ahí ya había otro, se borra ese cruce y lo que venga detrás
 async function pasarDeRonda(fase: Fase, slot: number, jugador: number | null, semilla: number | null) {
   const siguiente = faseSiguiente(fase);
   if (!siguiente) return;

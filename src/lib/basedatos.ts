@@ -1,14 +1,13 @@
 import { neon } from "@neondatabase/serverless";
 
-// URL de la base de datos (si no está, se usan datos de prueba)
+// Sin URL tira de datos de prueba
 const urlBaseDatos = process.env.DATABASE_URL;
 
 export const hayConexionBd = !!urlBaseDatos;
 
-// Cliente HTTP de Neon Serverless
 const clienteSql = urlBaseDatos ? neon(urlBaseDatos) : null;
 
-// Los nombres de los campos son los de las columnas de la base de datos
+// Mismos nombres que las columnas
 export interface ElementoContenido {
   id: number;
   type: string;
@@ -27,7 +26,7 @@ export interface Recomendacion {
   comment: string | null;
 }
 
-// Datos de prueba para trabajar en local o compilar sin URL de base de datos
+// Datos de prueba para local
 const contenidoPrueba: ElementoContenido[] = [
   {
     id: 1,
@@ -82,7 +81,6 @@ export async function obtenerContenidoPorTipo(tipo: string): Promise<ElementoCon
       return contenidoPrueba.filter(elemento => alias.includes(elemento.type.toLowerCase()));
     }
   } else {
-    // Sin cadena de conexión: devolvemos los datos de prueba
     return contenidoPrueba.filter(elemento => alias.includes(elemento.type.toLowerCase()));
   }
 }
@@ -108,7 +106,6 @@ export async function insertarRecomendacion(
 ): Promise<{ exito: boolean; error?: string }> {
   if (clienteSql) {
     try {
-      // Comprobar cuántas hay ya
       const resultadoConteo = await clienteSql`SELECT COUNT(*) as count FROM recommendations`;
       const total = parseInt((resultadoConteo[0] as any).count);
 
@@ -124,7 +121,7 @@ export async function insertarRecomendacion(
       return { exito: false, error: e.message || "Error al insertar en la base de datos." };
     }
   } else {
-    // Simulación en memoria para compilar o hacer demos
+    // Sin base de datos lo guardamos en memoria
     if (recomendacionesPrueba.length >= 10) {
       return { exito: false, error: "Límite de 10 recomendaciones alcanzado." };
     }

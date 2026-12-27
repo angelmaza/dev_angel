@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Imagen que sale al compartir devangel.es en WhatsApp, LinkedIn, etc. Mismos colores que la home.
+// Imagen al compartir el enlace
 export const alt = "Ángel Mazarías Salgado · Desarrollador de software";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

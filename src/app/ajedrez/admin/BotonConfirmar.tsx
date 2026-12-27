@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-// Botón de envío que pide confirmación antes de una acción que borra datos
+// Pide confirmación antes de borrar
 export default function BotonConfirmar({ mensaje, children }: { mensaje: string; children: ReactNode }) {
   return (
     <button

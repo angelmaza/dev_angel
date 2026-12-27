@@ -4,7 +4,7 @@ import {
   type Cruce, type FilaClasificacion, type Jugador, type Partida, type Ronda,
 } from "./torneo";
 
-// Piezas de solo lectura compartidas por la vista pública y el panel
+// Lo comparten la vista pública y el panel
 
 export type NombrePorId = (id: number | null) => string;
 
@@ -118,7 +118,7 @@ export function ListaRondas({ rondas, partidas, nombre }: { rondas: Ronda[]; par
   );
 }
 
-// Cuadro de la eliminatoria por columnas. "renderCruce" permite al panel añadir su formulario.
+// renderCruce es para que el panel meta su formulario en cada cruce
 export function CuadroEliminatoria({
   cuadro, nombre, renderCruce,
 }: { cuadro: Cruce[]; nombre: NombrePorId; renderCruce?: (cruce: Cruce) => ReactNode }) {

@@ -1,6 +1,6 @@
 import type { Fase, Libro, Sistema } from "./datos";
 
-// Idiomas de la guía: inglés por defecto, español con ?lang=es
+// Inglés por defecto, ?lang=es para español
 export type Idioma = "es" | "en";
 
 export function leerIdioma(valor: string | string[] | undefined): Idioma {

@@ -8,7 +8,7 @@ import { crearPdfCartas, CARTAS_POR_HOJA, type CartaPdf, type FuenteImagen } fro
 
 const URL_API = "https://api.scryfall.com";
 
-// Una imagen de carta encontrada. Las cartas dobles generan dos: la segunda lleva esDorso = true.
+// Las cartas dobles dan dos imágenes, la segunda con esDorso
 interface Carta {
   nombre: string;
   urlVista: string;
@@ -17,10 +17,10 @@ interface Carta {
   esDorso: boolean;
 }
 
-// Imagen elegida por el usuario para una trasera
+// Trasera subida por el usuario
 interface TraseraElegida {
   archivo: File;
-  url: string; // object URL para la vista previa
+  url: string;
 }
 
 interface TextosIdioma {
@@ -168,7 +168,6 @@ export default function DescargadorPngsMtg() {
   const [htmlNumCartas, setHtmlNumCartas] = useState<string>("");
   const [cartasFinal, setCartasFinal] = useState<Carta[]>([]);
 
-  // Panel de PDF
   const [pdfAbierto, setPdfAbierto] = useState(false);
   const [traseraGeneral, setTraseraGeneral] = useState<TraseraElegida | null>(null);
   const [traserasCarta, setTraserasCarta] = useState<Record<number, TraseraElegida>>({});
@@ -191,7 +190,7 @@ export default function DescargadorPngsMtg() {
     setCartasFinal([]);
     setMostrarProgreso(false);
     setTextoEstado(textos[idioma].esperando);
-    // Las traseras por carta van ligadas a la búsqueda anterior; la general se mantiene
+    // Las traseras de cada carta eran de la búsqueda anterior, la general se queda
     Object.values(traserasCarta).forEach((tr) => URL.revokeObjectURL(tr.url));
     setTraserasCarta({});
     setPdfEstado("");
@@ -203,7 +202,7 @@ export default function DescargadorPngsMtg() {
     return lineas
       .map((linea) => {
         const lineaLimpia = linea.replace(/\*\S+\*/g, "").trim();
-        // Cabeceras como "SIDEBOARD:" no son cartas
+        // Saltar líneas tipo "SIDEBOARD:"
         if (/sideboard/i.test(lineaLimpia)) return null;
         const coincidencia = lineaLimpia.match(/^(\d+)\s+(.+?)\s+\(([^)]+)\)\s+(\S+)$/);
 
@@ -217,7 +216,7 @@ export default function DescargadorPngsMtg() {
         }
 
         if (lineaLimpia) {
-          // Línea sin set: "4 Mountain" o solo "Mountain"
+          // Sin set: "4 Mountain" o "Mountain"
           const conCantidad = lineaLimpia.match(/^(\d+)\s+(.+)$/);
           return {
             copias: conCantidad ? Math.max(1, parseInt(conCantidad[1], 10)) : 1,
@@ -294,7 +293,7 @@ export default function DescargadorPngsMtg() {
               contadorPngs++;
             });
           } else {
-            // Algunas cartas (p. ej. las reversibles) solo tienen imagen dentro de card_faces
+            // Las reversibles traen la imagen solo en card_faces
             const { urlVista, urlDescarga } = elegirMejorImagen(datos.image_uris || datos.card_faces?.[0]?.image_uris || {});
             if (!urlVista && !urlDescarga) {
               htmlErroresLocal += textos.en.sinImagen(carta.nombre);
@@ -545,10 +544,8 @@ export default function DescargadorPngsMtg() {
     setTextoEstado(textos[idioma].completado);
   }
 
-  // ---------- PDF ----------
 
-  // Cartas que van al PDF: las caras B de las dobles no se imprimen como frontal,
-  // se usan como su trasera por defecto
+  // Las caras B de las dobles no van como frontal, hacen de trasera
   const cartasPdf = cartasFinal
     .map((carta, i) => ({ carta, i, caraB: cartasFinal[i + 1]?.esDorso ? cartasFinal[i + 1] : null }))
     .filter(({ carta }) => !carta.esDorso);
@@ -821,7 +818,7 @@ export default function DescargadorPngsMtg() {
       )}
 
       <div id="error" dangerouslySetInnerHTML={{ __html: htmlErrores }} />
-      {/* Con el panel de PDF abierto la vista previa sobra: las cartas ya salen en el panel */}
+      {/* Con el panel abierto las cartas ya se ven ahí */}
       {!pdfAbierto && (
         <>
           <div id="num_cartas" dangerouslySetInnerHTML={{ __html: htmlNumCartas }} />

@@ -12,9 +12,8 @@
   --sombra: rgba(0, 0, 0, 0.35);
 }
 
-/* ---------- Fondo ---------- */
+/* Fondo */
 .inicio {
-  /* Capas del fondo decorado */
   --fondo-capas:
     radial-gradient(circle at 8% 12%, rgba(155, 80, 53, 0.32), transparent 38%),
     radial-gradient(circle at 92% 38%, rgba(111, 143, 114, 0.22), transparent 40%),
@@ -28,7 +27,6 @@
   color: var(--texto);
 }
 
-/* Resplandores en la paleta de la página y una trama de puntos, fijos al desplazarse */
 .fondo-decorado {
   position: fixed;
   inset: 0;
@@ -57,7 +55,7 @@
   z-index: 1;
 }
 
-/* ---------- Barra de botones fija ---------- */
+/* Barra fija */
 .barra-acciones {
   position: sticky;
   top: 0;
@@ -65,7 +63,6 @@
   display: flex;
   justify-content: center;
   padding: 0.8rem 1rem;
-  /* Transparente con desenfoque: se ve el fondo, pero lo que pasa por debajo se difumina */
   background: transparent;
   backdrop-filter: blur(8px);
 }
@@ -174,7 +171,7 @@
 
 .seccion {
   margin-top: 2rem;
-  /* Que la barra fija no tape el título al saltar con #proyectos */
+  /* Para que la barra no tape el título */
   scroll-margin-top: 5rem;
   margin-bottom: 3.5rem;
 }
@@ -227,7 +224,7 @@
   background: linear-gradient(180deg, rgba(51, 41, 56, 1), rgba(43, 35, 48, 1));
 }
 
-/* El enlace del título se estira para que toda la tarjeta sea clicable */
+/* Toda la tarjeta clicable */
 .enlace-tarjeta {
   color: inherit;
   text-decoration: none;
@@ -260,7 +257,7 @@
   border: 2px solid #000;
 }
 
-/* Destacados: rejilla de 2 con una franja de captura arriba */
+/* Destacados */
 .rejilla-destacados {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -23,7 +23,6 @@ interface Proyecto {
   imagen?: string;
 }
 
-// Los destacados llevan una franja de captura; el resto, tarjetas compactas
 const DESTACADOS: Proyecto[] = [
   {
     titulo: "Descargador de cartas MTG",
@@ -96,7 +95,6 @@ const OTROS: Proyecto[] = [
   },
 ];
 
-// Los enlaces externos se abren en otra pestaña; los de esta web, en la misma
 const atributosEnlace = (url: string) =>
   url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
@@ -121,7 +119,6 @@ function Tarjeta({ proyecto, numero, destacada }: { proyecto: Proyecto; numero: 
         </span>
       </div>
       <h3>
-        {/* El enlace del título cubre toda la tarjeta */}
         <a className="enlace-tarjeta" href={proyecto.enlace} {...atributosEnlace(proyecto.enlace)}>
           {proyecto.titulo}
         </a>
@@ -151,7 +148,6 @@ export default function Inicio() {
       <div className="fondo-decorado" aria-hidden="true"></div>
       <div className="ruido"></div>
 
-      {/* Se queda fija arriba al desplazarse */}
       <nav className="barra-acciones" aria-label="Accesos">
         <div className="acciones-hero">
           <a href="#proyectos" className="boton">Ver proyectos</a>

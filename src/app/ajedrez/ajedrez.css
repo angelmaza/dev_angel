@@ -1,4 +1,3 @@
-/* Torneo de ajedrez: papel claro, tinta oscura y un verde de tablero como único acento */
 .ajedrez {
   --papel: #f5f3ee;
   --papel-2: #ebe7de;
@@ -32,7 +31,7 @@
   width: min(420px, 100%);
 }
 
-/* ---------- Cabecera ---------- */
+/* Cabecera */
 .cabecera-ajedrez {
   position: relative;
   border-bottom: 2px solid var(--tinta);
@@ -40,7 +39,7 @@
   margin-bottom: 2rem;
 }
 
-/* Acceso (vista pública) o salir (panel), arriba a la derecha */
+/* Botón de entrar / salir */
 .boton-acceso {
   position: absolute;
   top: 0;
@@ -124,7 +123,7 @@ a.boton-acceso,
   cursor: pointer;
 }
 
-/* ---------- Secciones ---------- */
+/* Secciones */
 .seccion-ajedrez {
   margin-bottom: 2.75rem;
 }
@@ -163,7 +162,7 @@ a.boton-acceso,
   font-weight: 600;
 }
 
-/* ---------- Tablas ---------- */
+/* Tablas */
 .tabla-desplazable {
   overflow-x: auto;
 }
@@ -236,7 +235,7 @@ a.boton-acceso,
   font-weight: 600;
 }
 
-/* ---------- Rondas (vista pública) ---------- */
+/* Rondas */
 .lista-rondas {
   display: flex;
   flex-direction: column;
@@ -262,7 +261,7 @@ a.boton-acceso,
   border-bottom: 0;
 }
 
-/* ---------- Cuadro ---------- */
+/* Cuadro */
 .cuadro {
   display: flex;
   gap: 1.5rem;
@@ -340,7 +339,7 @@ a.boton-acceso,
   font-size: 1.1rem;
 }
 
-/* ---------- Formularios (panel) ---------- */
+/* Formularios */
 .ajedrez input,
 .ajedrez select {
   font: inherit;
@@ -483,7 +482,7 @@ a.boton-acceso,
   background: var(--blanco);
 }
 
-/* ---------- Pie ---------- */
+/* Pie */
 .pie-ajedrez {
   margin-top: 3rem;
   padding-top: 1rem;

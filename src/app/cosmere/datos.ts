@@ -1,24 +1,16 @@
-// Datos de la guía de lectura del Cosmere.
-//
-// Para añadir un libro: añade una línea en LIBROS con
-//   - titulo y tituloEn: título en español y en inglés
-//   - sistema: el id de uno de SISTEMAS
-//   - fase:    el id de una de FASES
-//   - fila:    la fila dentro de esa fase (1, 2, 3…). Libros de sistemas distintos
-//              en la misma fila salen a la misma altura (se pueden leer en paralelo).
-//   - publicado: "AAAA-MM" de la primera edición (sin él, el libro no sale
-//              en el orden de publicación).
-// Para un sistema nuevo, añádelo a SISTEMAS; su columna aparece sola.
+// Para meter un libro nuevo, añade una línea a LIBROS. Los de la misma fila salen a la
+// misma altura (se pueden leer a la vez). Sin "publicado" no sale en el orden de publicación.
+// Un sistema nuevo va en SISTEMAS y su columna aparece sola.
 
 export interface Sistema {
   id: string;
   nombre: string;
   planeta: string;
-  // Nombres en inglés (si no se indican, se usan los de español)
+  // Si no hay, se usa el de español
   nombreEn?: string;
   planetaEn?: string;
   color: string;
-  // La saga sigue abierta: su línea continúa (punteada) hasta el final
+  // Saga sin acabar: la línea sigue punteada hasta abajo
   continua?: boolean;
 }
 
@@ -30,14 +22,13 @@ export interface Fase {
 
 export interface Libro {
   titulo: string;
-  // Título original en inglés
   tituloEn: string;
   sistema: string;
   fase: string;
   fila: number;
-  // Primera publicación (original en inglés), "AAAA-MM" (o "AAAA-MM-DD" para desempatar). Ordena la vista por publicación
+  // Primera edición en inglés, AAAA-MM (o AAAA-MM-DD si hay empate)
   publicado?: string;
-  // Lugar alternativo donde también se puede leer (se dibuja con círculo punteado)
+  // Otro sitio donde también encaja, sale con círculo punteado
   alternativa?: boolean;
   nota?: string;
   notaEn?: string;
@@ -100,7 +91,7 @@ export const LIBROS: Libro[] = [
   { titulo: "Yumi y el pintor de pesadillas", tituloEn: "Yumi and the Nightmare Painter", publicado: "2023-07", sistema: "komashi", fase: "interludio2", fila: 1 },
   { titulo: "El hombre iluminado", tituloEn: "The Sunlit Man", publicado: "2023-10", sistema: "cantico", fase: "interludio2", fila: 1 },
 
-  // Fase 3 (en proceso): añade aquí los nuevos libros
+  // Fase 3, aún saliendo
   { titulo: "Viento y verdad", tituloEn: "Wind and Truth", publicado: "2024-12", sistema: "roshar", fase: "fase3", fila: 1 },
   { titulo: "Islas de la Ascuaoscura", tituloEn: "Isles of the Emberdark", publicado: "2025-07", sistema: "drominad", fase: "fase3", fila: 2, nota: "Amplía la historia de Sexto del ocaso", notaEn: "Expands on the story of Sixth of the Dusk" },
   { titulo: "The Fires of December", tituloEn: "The Fires of December", publicado: "2026-12", sistema: "diciembre", fase: "fase3", fila: 3, nota: "Hoid's Travails. Aún sin título en español", notaEn: "Hoid's Travails" },
