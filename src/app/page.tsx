@@ -15,7 +15,7 @@ const CODIGO_PORTFOLIO = "https://github.com/angelmaza/dev_angel/tree/main/src/a
 interface Proyecto {
   titulo: string;
   tipo: string;
-  estado: "Online" | "En proceso" | "Solo código";
+  estado: "Online" | "En proceso" | "Solo código" | "Descargable";
   descripcion: string;
   tecnologias?: string[];
   enlace: string;
@@ -69,6 +69,16 @@ const DESTACADOS: Proyecto[] = [
 ];
 
 const OTROS: Proyecto[] = [
+  {
+    titulo: "Fotos repetidas",
+    tipo: "APP",
+    estado: "Descargable",
+    descripcion:
+      "Programa de Windows que busca fotos duplicadas o parecidas en varias carpetas y ayuda a quitar las que sobran. Todo en local.",
+    tecnologias: ["Python", "tkinter", "Pillow"],
+    enlace: "https://github.com/angelmaza/FotosDuplicadas/raw/main/FotosRepetidas.exe",
+    codigo: "https://github.com/angelmaza/FotosDuplicadas",
+  },
   {
     titulo: "Torneo de ajedrez",
     tipo: "APP",
